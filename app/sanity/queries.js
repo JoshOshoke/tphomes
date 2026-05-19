@@ -1,0 +1,31 @@
+export const propertiesQuery = `*[_type == "property"] | order(_createdAt desc) {
+  _id,
+  title,
+  slug,
+  price,
+  location,
+  status,
+  featured,
+  bedrooms,
+  bathrooms,
+  sqm,
+  garage,
+  description,
+  features,
+  mainImage,
+  gallery,
+}`
+
+export const featuredPropertiesQuery = `*[_type == "property" && featured == true] | order(_createdAt desc) {
+  _id,
+  title,
+  slug,
+  price,
+  location,
+  status,
+  bedrooms,
+  bathrooms,
+  sqm,
+  garage,
+  mainImage,
+}`

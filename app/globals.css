@@ -1,26 +1,148 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --linen:     #F7F3EE;
+  --linen-2:   #EDE8E0;
+  --linen-3:   #DDD7CC;
+  --ink:       #1A1714;
+  --ink-2:     #3A3530;
+  --ink-muted: #8C857A;
+  --gold:      #B8902A;
+  --gold-2:    #D4AA4A;
+  --gold-pale: #F0E4C4;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--linen);
+  color: var(--ink);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+  body { cursor: auto; }
+}
+
+::selection {
+  background: var(--gold-pale);
+  color: var(--ink);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ── GLOBAL RESPONSIVE GRID FIXES ── */
+
+/* Two column grids collapse to one on mobile */
+@media (max-width: 768px) {
+  [style*="gridTemplateColumns: '1fr 1fr'"],
+  [style*='gridTemplateColumns: "1fr 1fr"'] {
+    grid-template-columns: 1fr !important;
+  }
+
+  [style*="gridTemplateColumns: '1.5fr 1fr 1fr'"],
+  [style*='gridTemplateColumns: "1.5fr 1fr 1fr"'] {
+    grid-template-columns: 1fr !important;
+  }
+
+  [style*="gridTemplateColumns: 'repeat(3,1fr)'"],
+  [style*='gridTemplateColumns: "repeat(3,1fr)"'] {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── NAV RESPONSIVE ── */
+.nav-desktop-links { display: flex !important; }
+.nav-hamburger { display: none !important; }
+
+@media (max-width: 900px) {
+  .nav-desktop-links { display: none !important; }
+  .nav-desktop-cta { display: none !important; }
+  .nav-hamburger { display: flex !important; }
+}
+
+/* ── SECTION PADDING ── */
+.section-pad {
+  padding: clamp(80px, 10vw, 140px) clamp(20px, 5vw, 60px);
+}
+
+/* ── SERVICES ACCORDION MOBILE ── */
+@media (max-width: 768px) {
+  .svc-content-inner {
+    grid-template-columns: 1fr !important;
+  }
+  .svc-image-col {
+    display: none !important;
+  }
+}
+
+/* ── PROPERTIES GRID MOBILE ── */
+@media (max-width: 768px) {
+  .props-desktop { display: none !important; }
+  .props-mobile { display: block !important; }
+}
+
+/* ── LOCATIONS GRID MOBILE ── */
+@media (max-width: 768px) {
+  .loc-grid {
+    flex-direction: column !important;
+  }
+}
+
+/* ── CTA FORM MOBILE ── */
+@media (max-width: 768px) {
+  .cta-form-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+  }
+  .cta-actions-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── FOOTER MOBILE ── */
+@media (max-width: 768px) {
+  .footer-grid {
+    flex-direction: column !important;
+    gap: 40px !important;
+  }
+  .footer-bottom {
+    flex-direction: column !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+}
+
+/* ── MANIFESTO STATS MOBILE ── */
+@media (max-width: 768px) {
+  .manifesto-stats-tl,
+  .manifesto-stats-tr,
+  .manifesto-stats-bl,
+  .manifesto-stats-br {
+    display: none !important;
+  }
+}
+
+/* ── HIDE CURSOR ON TOUCH DEVICES ── */
+@media (hover: none) {
+  #cur-dot, #cur-ring { display: none !important; }
 }
